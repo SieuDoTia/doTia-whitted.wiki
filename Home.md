@@ -1,4 +1,4 @@
-![Ảnh số 808 từ ''Thế Giới Trái Banh: Tập 0''](https://github.com/SieuDoTia/doTia-whitted/ThếGiớiTráiBanh_Tập0_0808.png)
+![Ảnh số 808 từ ''Thế Giới Trái Banh: Tập 0''](https://github.com/SieuDoTia/doTia-whitted/blob/master/ThếGiớiTráiBanh_Tập0_0808.png)
 # Xin Chào Đến Wiki Của Dò Tia!
 ''Dò tia'' là chương trình dò tia cho học sinh và đề tử học hỏi về đồ họa. Tôi viết nó bằng ngôn ngữ C cho dễ dẫn đến máy vi tính khác. Nó kết xuất một dãy ảnh cho phim ngắn cho chiếu 24 ảnh/giấy.
 
