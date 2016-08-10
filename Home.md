@@ -32,5 +32,10 @@ Còn có hai vật thể đặc biệt
 ## Lý Thuyết Dò Tia
 Chương trình này dùng giải thuật Whitted từ 1980 vì áp dụng dơn giản (so với Truyền Áng Sáng Metropolis) và nó kết xuất kiểu ''đồ họa vi tính cổ đại'' rất đẹp, khác với phần mềm dò tia phổ biến hiện đại.
 
+### Tọa Đồ Máy Quay Phim
+
+![Tọa đồ cho màn ảnh](https://github.com/SieuDoTia/doTia-whitted/blob/master/MinhHoaLyTuyet/Tọa%20Đồ%20Máy%20Quay %20Phim.svg)
+
 ### Màn Ảnh
-![](https://github.com/SieuDoTia/doTia-whitted/blob/master/MinhHoaLyTuyet/Dò%20Tia%20Màn%20Ảnh.svg)
+Màn ảnh được chia thành một mảng ô điểm ảnh. Giải thuất tia dùng các ô này để biết hướng phát tia đầu tiên trong cảnh.
+![Tọa đồ cho màn ảnh](https://github.com/SieuDoTia/doTia-whitted/blob/master/MinhHoaLyTuyet/Dò%20Tia%20Màn%20Ảnh.svg)
