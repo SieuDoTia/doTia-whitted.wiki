@@ -30,11 +30,15 @@ Còn có hai vật thể đặc biệt
 * Vật Thể Ghép - hai vật thể trở lên tạo lên một vật thể
 
 ## Lý Thuyết Dò Tia
+Có nhiều cách cho vẽ ảnh trong lĩnh vực đồ họa. Một cách vẽ để lắm là "dò tia". Ý kiến này rất đơn giản, phát tia ra từ một điểm và xem nó trúng vật thể nào gần nhất, tô màu theo màu vật thể và hướng tia nguồn ánh sáng từ điểm đó.
+
 Chương trình này dùng giải thuật Whitted từ 1980 vì áp dụng dơn giản (so với Truyền Áng Sáng Metropolis) và nó kết xuất kiểu ''đồ họa vi tính cổ đại'' rất đẹp, khác với phần mềm dò tia phổ biến hiện đại.
 
 ### Tọa Đồ Máy Quay Phim
-
 ![Tọa đồ cho màn ảnh](https://github.com/SieuDoTia/doTia-whitted/blob/master/MinhHoaLyTuyet/Tọa%20Đồ%20Máy%20Quay %20Phim.svg)
+Trước phải chọn định hướng tọa độ. Tôi chọn trục x chỉ phía phải, trục y chỉ thẳng lên, và trục z chỉ đến phía chúng tôi (giống tọa độ OpenGL, nếu bạn không biết OpenGL là cái gì, làm ơn lên mạng và tìm kiếm nó đi).
+
+Tiếp chọn điểm nhìn cho máy quay phim và hướng nó sẽ xem. Cho chương trình này tôi đặt điểm nhìn tại (0; 0; 10) và nhìn hướng âm z, vectơ (0; 0; -1). Phần mềm công nghiệp nên có khả năng cho người dùng đổi điểm và hướng nhìn mà cho bài tập này chúng tôi sẽ không quan tâm vấn đề này.
 
 ### Màn Ảnh
 Màn ảnh được chia thành một mảng ô điểm ảnh. Giải thuất tia dùng các ô này để biết hướng phát tia đầu tiên trong cảnh.
