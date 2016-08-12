@@ -39,3 +39,21 @@ Chương trình này dùng giải thuật Whitted từ 1980 vì áp dụng dơn 
 ### Màn Ảnh
 Màn ảnh được chia thành một mảng ô điểm ảnh. Giải thuất tia dùng các ô này để biết hướng phát tia đầu tiên trong cảnh.
 ![Tọa đồ cho màn ảnh](https://github.com/SieuDoTia/doTia-whitted/blob/master/MinhHoaLyTuyet/Dò%20Tia%20Màn%20Ảnh.svg)
+
+### Cao Điểm
+Cao Quang
+Tôi quên giải thích về lý thuyết cho cao qung. Cao quang là điểm sáng ưa thấy trên mặt vật thể bóng như hòn bi, gọt nước, v.v. Nó xuật hiện tại khi ánh sáng từ nguồn ánh sáng phản xạ thẳng đến mặt của chúng ta. Cho chương trình dò tia, vì chúng ta phát tia ra từ máy quay phim, vật thể có cao quang khi tia từ máy quay phim phản xạ đến nguồn ánh sáng (xem sơ đồ). Để tính hướng tia phản xạ gần đến nguồn ánh sáng tới mức nào, xài tích vô hướng tia phàn xạ p với hướng tia ánh sáng:
+''c'' = -('h' • 'p') nếu -tích > 0
+''c'' = 0 nếu -tích ≤ 0
+''c'' - sức cao quang
+''h'' - hướng tia ánh sáng (đơn vị hóa)
+''p'' - hướng tia phản xạ từ mặt vật thể (đơn vị hóa)
+
+Tại sao có dấu âm? Vì hướng tia nguồn ngược hướng với tia phản xạ. Nếu c âm cho điểm nào trên mặt, điểm đó không thể thấy nguồn ánh sáng và cao quang phải = 0. Thặt nếu làm kiểu này điểm quang sẽ rất rộng và không xem như sư thật. Một cách giải quyết vấn đề này làm dùng hàm số lũy thừa như vậy:
+''c'' = {-('h' • 'p')}^'n' nếu ''c'' > 0
+''c'' = 0 nếu ≤ 0
+''n'' - số lũy thừa hay mũ
+và chọn giá trị 'hợp ý' cho n. Tôi thường xài n = 250. Giá trị cành cao sẽ làm cao quanh nhỏ hơn. Sau biết c rồi, nhân với màu ánh sáng cho tính màu cao quang:
+màuCaoQuang = c*màuÁnhsáng
+
+Bạn củng có thể làm n là hàm số của tỉ số phản xạ mặt của vật thể nữa. Tỉ số phản xạ gần 1,0 n được giá trị lớn và gần 0,0 được giạ trị nhỏ và giảm độ sáng của cao quang. Hiệu ứng này là 'xảo thuật' hơn vật lý!
