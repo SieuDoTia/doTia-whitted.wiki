@@ -36,7 +36,7 @@ còn phải có dấu trừ vì hướng tia từ nguồn ánh sáng nghịch h�
 <br><code>màuTanXa = _m_ * màuVậtThe</code></br>
 
 Nếu nguồn ánh sáng không màu trắng bạn có thể nhân màu ánh sáng nữa
-<br>màuTanXa = màuTanXạ * màuÁnhSáng</br>
+<br><code>màuTanXa = màuTanXạ * màuÁnhSáng</code></br>
 
 Để tránh bóng tối qúa đèn, tôi cộng một chút màu của vật thể như đây:
 <br><code>màuTanXa = màuTánXạ + 0,05 * màuVậtThể</code></br>
@@ -70,21 +70,20 @@ Trước đơn vị hóa hướng ánh sáng **a**. Tính thành phần tiếp t
 hay
 <br>√[1 - (cos _θ_<sub>1</sub>)<sup>2</sup>] = sin _θ_<sub>1</sub></br>
 
-Tôi đã vẽ hình tam giác dưới cho xem. Chỉ cần áp dụng cộng thức khúc xạ và tính đồ dài của thành phần songๆ mặt của vectơ khúc xạ k:
+Tôi đã vẽ hình tam giác dưới cho xem. Chỉ cần áp dụng cộng thức khúc xạ và tính đồ dài của thành phần songๆ mặt của vectơ khúc xạ **k**:
 <br>sin _θ_<sub>2</sub> = sin _θ_<sub>1</sub> * _c_<sub>1</sub>/_c_<sub>2</sub></br>
-Vì
-<br>|**a** - (**a** • **n**)**n**| = sin _θ_<sub>1</sub></br>
-chỉ cần phóng to thành phần songๆ mặt vectơ ánh sáng như này:
+
+Vì |**a** - (**a** • **n**)**n**| = sin _θ_<sub>1</sub> chỉ cần phóng to thành phần songๆ mặt vectơ ánh sáng như này:
 <br>[**a** - (**a** • **n**) **n**] * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup></br>
 
-Khúc tiếp là tính thành phần vuông góc mặt hay nghịch hướng với pháp tuyến mặt -n. Đây không khó đâu vì chúng tôi biết độ dài thành phần songๆ mặt và đồ dài |k| = 1, cho nên đồ dài cho thành phần vuộng góc mặt là:
-<br>√[1 - (sin _θ_<sub>2</sub>)^2] = √[1 - (sin _θ_<sub>1</sub> * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>]</br>
+Khúc tiếp là tính thành phần vuông góc mặt hay nghịch hướng với pháp tuyến mặt -n. Đây không khó đâu vì chúng tôi biết độ dài thành phần songๆ mặt và đồ dài |**k**| = 1, cho nên đồ dài cho thành phần vuộng góc mặt là:
+<br>√[1 - (sin _θ_<sub>2</sub>)<sup>2</sup>] = √[1 - (sin _θ_<sub>1</sub> * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>]</br>
 hay
 <br>√[1 - ({**a** - (**a** • **n**) **n**} * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>]</br>
 Cho thành phần vuông mặt:
 <br>-**n** √[1 - ({**a** - (**a** • **n**) **n**} * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>]</br>
 
-Kết qủa cuối cho vectơ khúc xạ k:
+Kết qủa cuối cho vectơ khúc xạ **k**:
 <br>[**a** - (**a** • **n**) **n**] * _c_<sub>1</sub>/_c_<sub>2</sub> - **n** √[1 - ({**a** - (**a** • **n**) **n**} * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>]</br>
 
 Cẩn Thận: Nếu chiết suất _c_<sub>1</sub> > _c_<sub>2</sub>, đồ dài thành phần vuông mặt k có thể là số ảo vì:
