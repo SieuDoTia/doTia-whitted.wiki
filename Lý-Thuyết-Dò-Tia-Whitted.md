@@ -5,6 +5,7 @@ Chương trình này dùng giải thuật Whitted từ 1980 vì áp dụng dơn 
 
 ### Tọa Đồ Máy Quay Phim
 ![Tọa đồ cho màn ảnh](https://github.com/SieuDoTia/doTia-whitted/blob/master/MinhHoaLyTuyet/Tọa%20Đồ%20Máy%20Quay %20Phim.svg)
+
 Trước phải chọn định hướng tọa độ. Tôi chọn trục x chỉ phía phải, trục y chỉ thẳng lên, và trục z chỉ đến phía chúng tôi (giống tọa độ OpenGL, nếu bạn không biết OpenGL là cái gì, làm ơn lên mạng và tìm kiếm nó đi).
 
 Tiếp chọn điểm nhìn cho máy quay phim và hướng nó sẽ xem. Cho chương trình này tôi đặt điểm nhìn tại (0; 0; 10) và nhìn hướng âm _z_, vectơ (0; 0; -1). Phần mềm công nghiệp nên có khả năng cho người dùng đổi điểm và hướng nhìn mà cho bài tập này chúng tôi sẽ không quan tâm vấn đề này.
@@ -25,80 +26,81 @@ Cho chương trình dò tia này chúng ta sẽ dùng kiểu số thật đổng
 ### Tán Xạ
 Tán xạ (hay khuếch xạ?) là ánh sáng phản xạ ngẫu nhiên từ mặt vật thể. Xem vật thể không bóng, bạn nhìn thấy gì đây? Nó có màu và bóng tối nhưng không thể thấy hình của vật thể xung quanh. Ánh sáng từ nguồn ánh sáng và bị phản xạ mà không có hướng nhất định, gọi là tán xạ ánh sáng. Mặt của đồ không bóng thường không mền và tại cỡ kích vi mô không đục toàn phần, cho nên ánh sáng trúng mặt như vậy được phản xạ nhiều lần đến không biết nó đến từ hướng nào. 
 
-Một cách mô phòng hiện tượng này xài tích vô hướng pháp tướng mặt và hướng tia áng sáng đến bằng cộng thức: 
-_m_ = -(**h** • **n**) nếu -tích > 0
-_m_ = 0 nếu -tích ≤ 0
-_m_ - sức tán xạ
-**h** - hướng tia ánh sáng (đơn vị hóa)
-**n** - pháp tuyến (đơn vị hóa)
-còn phải có dấu trừ vì hướng tia từ nguồn ánh sáng nghịch hướng với pháp tuyến mặt. Nếu -(**h** • **n**) âm, nghĩa là điểm đó trên mặt không thể thấy nguồn ánh sáng và nên tô một màu cho bóng tối. Sau biết m, nhân m với màu vật thể tô màu cho điểm đó.
-màuTanXa = _m_ * màuVậtThe
+Một cách mô phòng hiện tượng này xài tích vô hướng pháp tướng mặt và hướng tia áng sáng đến bằng cộng thức:
+<br>_m_ = -(**h** • **n**) nếu -tích > 0</br>
+<br>_m_ = 0 nếu -tích ≤ 0</br>
+<br>_m_ - sức tán xạ</br>
+<br>**h** - hướng tia ánh sáng (đơn vị hóa)</br>
+<br>**n** - pháp tuyến (đơn vị hóa)</br>
+còn phải có dấu trừ vì hướng tia từ nguồn ánh sáng nghịch hướng với pháp tuyến mặt. Nếu -(**h** • **n**) âm, nghĩa là điểm đó trên mặt không thể thấy nguồn ánh sáng và nên tô một màu cho bóng tối. Sau biết _m_, nhân _m_ với màu vật thể tô màu cho điểm đó.
+<br>màuTanXa = _m_ * màuVậtThe</br>
 
 Nếu nguồn ánh sáng không màu trắng bạn có thể nhân màu ánh sáng nữa
-màuTanXa = màuTanXạ*màuÁnhSáng
+<br>màuTanXa = màuTanXạ * màuÁnhSáng</br>
 
 Để tránh bóng tối qúa đèn, tôi cộng một chút màu của vật thể như đây:
-màuTanXa = màuTánXạ + 0,05*màuVậtThể
+<br>màuTanXa = màuTánXạ + 0,05 * màuVậtThể</br>
 
 Cộng thêm màu vật thể sẽ làm đồ vật sáng hơn một chút nhưng tôi thấy cái đó không tạo vấn đề gì.
 
 ### Phản Xạ
 Phản Xạ
 Khi ánh sáng trúng mặt nào bóng, nó sẽ phẳng xạ. Góc giữa vectơ phản xạ và pháp tuyến mặt bằng góc giữa pháp tuyến mặt và hướng ánh sáng trúng mặt (xem sơ đồ). Để tính vectơ phản xạ:
-1) tính tích vô tuyến vectơ pháp tuyến (đơn vị hóa) với vectơ ánh sáng trúng (không đơn vị hóa)
-2) nhân giá trị tích vô tuyến với pháp tuyến cho được thành phần của vectơ trúng vuông góc với mặt. 
-3) nhân 2 và trừ thành phần Viết bằng toán vectơ:
-**p** = **a** - 2 (**n** • **a**) **n**
-**p** - vectơ phản xạ
-**a** - vectơ ánh sáng (hướng tia ánh sáng)
-**n** - pháp tuyến (đơn vị hóa)
+<br>1) tính tích vô tuyến vectơ pháp tuyến (đơn vị hóa) với vectơ ánh sáng trúng (không đơn vị hóa)</br>
+<br>2) nhân giá trị tích vô tuyến với pháp tuyến cho được thành phần của vectơ trúng vuông góc với mặt.</br>
+<br>3) nhân 2 và trừ thành phần Viết bằng toán vectơ:</br>
+<br>**p** = **a** - 2 (**n** • **a**) **n**</br>
+<br>**p** - vectơ phản xạ</br>
+<br>**a** - vectơ ánh sáng (hướng tia ánh sáng)</br>
+<br>**n** - pháp tuyến (đơn vị hóa)</br>
 
 ### Khúc Xạ
 Khúc xạ hơi khó hơn phản xạ. Nhờ cộng thức khúc xạ cho tính hướng vectơ khúc xạ:
-_c_<sub>1</sub> sin _θ_<sub>1</sub> = _c_<sub>2</sub> sin _θ_<sub>2</sub>
-_c_<sub>1</sub> - chiết suất mối trường 1
-_c_<sub>2</sub>- chiết suất mối trường 2
-_θ_<sub>1</sub> - góc giữa vectơ ánh sáng và pháp tuyến
-_θ_<sub>2</sub> - góc giữa vectơ khúc và pháp tuyến ngược chiều
+<br>_c_<sub>1</sub> sin _θ_<sub>1</sub> = _c_<sub>2</sub> sin _θ_<sub>2</sub></br>
+<br>_c_<sub>1</sub> - chiết suất mối trường 1</br>
+<br>_c_<sub>2</sub>- chiết suất mối trường 2</br>
+<br>_θ_<sub>1</sub> - góc giữa vectơ ánh sáng và pháp tuyến</br>
+<br>_θ_<sub>2</sub> - góc giữa vectơ khúc và pháp tuyến ngược chiều</br>
+
 Trước đơn vị hóa hướng ánh sáng a. Tính thành phần tiếp tuyến với mặt:
-**a** - (**a** • **n**) **n**
+<br>**a** - (**a** • **n**) **n**</br>
 Đồ dài của nó = sin θ1. Vì sau? Bởi đồ dài |**a**| = 1 (trước đã yêu cầu đơn vị hóa **a**), tích vô hướng (**a** • **n**) = cos _θ_<sub>1</sub>. chúng tôi có thể tính đồ dài cạnh cuối. Nhớ
 (sin _θ_<sub>1</sub>)<sup>2</sup> + (cos _θ_<sub>1</sub>)<sup>2</sup> = 1
 hay
 √[1 - (cos _θ_<sub>1</sub>)<sup>2</sup>] = sin _θ_<sub>1</sub>
 
 Tôi đã vẽ hình tam giác dưới cho xem. Chỉ cần áp dụng cộng thức khúc xạ và tính đồ dài của thành phần songๆ mặt của vectơ khúc xạ k:
-sin _θ_<sub>2</sub> = sin _θ_<sub>1</sub> * _c_<sub>1</sub>/_c_<sub>2</sub>
+<br>sin _θ_<sub>2</sub> = sin _θ_<sub>1</sub> * _c_<sub>1</sub>/_c_<sub>2</sub></br>
 Vì |**a** - (**a** • **n**)**n**| = sin _θ_<sub>1</sub>, chỉ cần phóng to thành phần songๆ mặt vectơ ánh sáng như này:
 [**a** - (**a** • **n**) **n**] * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>
 
 Khúc tiếp là tính thành phần vuông góc mặt hay nghịch hướng với pháp tuyến mặt -n. Đây không khó đâu vì chúng tôi biết độ dài thành phần songๆ mặt và đồ dài |k| = 1, cho nên đồ dài cho thành phần vuộng góc mặt là:
-√[1 - (sin _θ_<sub>2</sub>)^2] = √[1 - (sin _θ_<sub>1</sub> * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>] 
+<br>√[1 - (sin _θ_<sub>2</sub>)^2] = √[1 - (sin _θ_<sub>1</sub> * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>]</br>
 hay
-√[1 - ({**a** - (**a** • **n**) **n**} * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>] 
+<br>√[1 - ({**a** - (**a** • **n**) **n**} * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>]</br>
 Cho thành phần vuông mặt:
--**n** √[1 - ({**a** - (**a** • **n**) **n**} * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>]
+<br>-**n** √[1 - ({**a** - (**a** • **n**) **n**} * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>]</br>
 
 Kết qủa cuối cho vectơ khúc xạ k:
-[**a** - (**a** • **n**) **n**] * _c_<sub>1</sub>/_c_<sub>2</sub> - **n** √[1 - ({**a** - (**a** • **n**) **n**} * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>]
+<br>[**a** - (**a** • **n**) **n**] * _c_<sub>1</sub>/_c_<sub>2</sub> - **n** √[1 - ({**a** - (**a** • **n**) **n**} * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>]</br>
 
 Cẩn Thận: Nếu chiết suất _c_<sub>1</sub> > _c_<sub>2</sub>, đồ dài thành phần vuông mặt k có thể là số ảo vì:
-[1 - ({a - ̣(a • n) n} * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>] < 0
+<br>[1 - ({a - ̣(a • n) n} * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>] < 0</br>
 Nếu _c_<sub>2</sub> < _c_<sub>1</sub> nên tính gía trị này trước và nếu < 0 tia ánh sáng sẽ không khúc xạ mà sẽ phản xạ, nên dùng cộng thức phản xạ thay thể!
 
 ### Cao Điểm
 Cao Quang
 Tôi quên giải thích về lý thuyết cho cao qung. Cao quang là điểm sáng ưa thấy trên mặt vật thể bóng như hòn bi, gọt nước, v.v. Nó xuật hiện tại khi ánh sáng từ nguồn ánh sáng phản xạ thẳng đến mặt của chúng ta. Cho chương trình dò tia, vì chúng ta phát tia ra từ máy quay phim, vật thể có cao quang khi tia từ máy quay phim phản xạ đến nguồn ánh sáng (xem sơ đồ). Để tính hướng tia phản xạ gần đến nguồn ánh sáng tới mức nào, xài tích vô hướng tia phàn xạ p với hướng tia ánh sáng:
-_c_ = -(**h** • **p**) nếu -tích > 0
-_c_ = 0 nếu -tích ≤ 0
-_c_ - sức cao quang
-**h** - hướng tia ánh sáng (đơn vị hóa)
-**p** - hướng tia phản xạ từ mặt vật thể (đơn vị hóa)
+<br>_c_ = -(**h** • **p**) nếu -tích > 0</br>
+<br>_c_ = 0 nếu -tích ≤ 0</br>
+<br>_c_ - sức cao quang</br>
+<br>**h** - hướng tia ánh sáng (đơn vị hóa)</br>
+<br>**p** - hướng tia phản xạ từ mặt vật thể (đơn vị hóa)</br>
 
 Tại sao có dấu âm? Vì hướng tia nguồn ngược hướng với tia phản xạ. Nếu c âm cho điểm nào trên mặt, điểm đó không thể thấy nguồn ánh sáng và cao quang phải = 0. Thặt nếu làm kiểu này điểm quang sẽ rất rộng và không xem như sư thật. Một cách giải quyết vấn đề này làm dùng hàm số lũy thừa như vậy:
-_c_ = {-(**h** • **p**)}<sup>n</sup> nếu _c_ > 0
-_c_ = 0 nếu ≤ 0
-_n_ - số lũy thừa hay mũ
+<br>_c_ = {-(**h** • **p**)}<sup>n</sup> nếu _c_ > 0</br>
+<br>_c_ = 0 nếu ≤ 0</br>
+<br>_n_ - số lũy thừa hay mũ</br>
 và chọn giá trị 'hợp ý' cho n. Tôi thường xài _n_ = 250. Giá trị cành cao sẽ làm cao quanh nhỏ hơn. Sau biết _c_ rồi, nhân với màu ánh sáng cho tính màu cao quang:
 màuCaoQuang = c*màuÁnhsáng
 
