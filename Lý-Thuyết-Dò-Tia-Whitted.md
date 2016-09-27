@@ -62,9 +62,10 @@ Khúc xạ hơi khó hơn phản xạ. Nhờ cộng thức khúc xạ cho tính 
 <br>_θ_<sub>1</sub> - góc giữa vectơ ánh sáng và pháp tuyến</br>
 <br>_θ_<sub>2</sub> - góc giữa vectơ khúc và pháp tuyến ngược chiều</br>
 
-Trước đơn vị hóa hướng ánh sáng a. Tính thành phần tiếp tuyến với mặt:
+Trước đơn vị hóa hướng ánh sáng **a**. Tính thành phần tiếp tuyến với mặt:
 <br>**a** - (**a** • **n**) **n**</br>
-Đồ dài của nó = sin θ1. Vì sau? Bởi đồ dài |**a**| = 1 (trước đã yêu cầu đơn vị hóa **a**), tích vô hướng (**a** • **n**) = cos _θ_<sub>1</sub>. chúng tôi có thể tính đồ dài cạnh cuối. Nhớ
+Đồ dài của nó = sin θ1. Vì sau? Bởi đồ dài |**a**| = 1 (trước đã yêu cầu đơn vị hóa **a**), tích vô hướng
+(**a** • **n**) = cos _θ_<sub>1</sub>. chúng tôi có thể tính đồ dài cạnh cuối. Nhớ
 <br>(sin _θ_<sub>1</sub>)<sup>2</sup> + (cos _θ_<sub>1</sub>)<sup>2</sup> = 1</br>
 hay
 <br>√[1 - (cos _θ_<sub>1</sub>)<sup>2</sup>] = sin _θ_<sub>1</sub></br>
@@ -104,6 +105,6 @@ Tại sao có dấu âm? Vì hướng tia nguồn ngược hướng với tia ph
 <br>_c_ = 0 nếu ≤ 0</br>
 <br>_n_ - số lũy thừa hay mũ</br>
 và chọn giá trị 'hợp ý' cho n. Tôi thường xài _n_ = 250. Giá trị cành cao sẽ làm cao quanh nhỏ hơn. Sau biết _c_ rồi, nhân với màu ánh sáng cho tính màu cao quang:
-<code>màuCaoQuang = c * màuÁnhsáng</code>
+<br><code>màuCaoQuang = c * màuÁnhsáng</code></br>
 
 Bạn củng có thể làm n là hàm số của tỉ số phản xạ mặt của vật thể nữa. Tỉ số phản xạ gần 1,0 n được giá trị lớn và gần 0,0 được giạ trị nhỏ và giảm độ sáng của cao quang. Hiệu ứng này là 'xảo thuật' hơn vật lý!
