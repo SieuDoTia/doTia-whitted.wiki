@@ -12,7 +12,7 @@ Tiếp chọn điểm nhìn cho máy quay phim và hướng nó sẽ xem. Cho ch
 
 ### Màn Ảnh
 Màn ảnh được chia thành một mảng ô điểm ảnh. Giải thuất tia dùng các ô này để biết hướng phát tia đầu tiên trong cảnh.
-![Tọa đồ cho màn ảnh](https://github.com/SieuDoTia/doTia-whitted/blob/master/MinhHoaLyTuyet/Dò%20Tia%20Màn%20Ảnh.svg)
+<br>![Tọa đồ cho màn ảnh](https://github.com/SieuDoTia/doTia-whitted/blob/master/MinhHoaLyTuyet/Dò%20Tia%20Màn%20Ảnh.svg)</br>
 
 ### Dữ Liệu Màu
 Để vẽ hình trong vị tính chúng tôi cần có một phương pháp nào cho giữ thông tin màu. Màn vô tuyến và ví tính thường dùng ba màu để chiếu ảnh: đỏ, lục, xanh. Mỗi màu được gọi là "kênh" màu hay "thành phần" màu (ba giá trị chung cũng được gọi vectơ màu, hay tọa độ màu trong không gian đỏ, lục, và xanh!).
@@ -33,13 +33,13 @@ Một cách mô phòng hiện tượng này xài tích vô hướng pháp tướ
 <br>**h** - hướng tia ánh sáng (đơn vị hóa)</br>
 <br>**n** - pháp tuyến (đơn vị hóa)</br>
 còn phải có dấu trừ vì hướng tia từ nguồn ánh sáng nghịch hướng với pháp tuyến mặt. Nếu -(**h** • **n**) âm, nghĩa là điểm đó trên mặt không thể thấy nguồn ánh sáng và nên tô một màu cho bóng tối. Sau biết _m_, nhân _m_ với màu vật thể tô màu cho điểm đó.
-<br>màuTanXa = _m_ * màuVậtThe</br>
+<br><code>màuTanXa = _m_ * màuVậtThe</code></br>
 
 Nếu nguồn ánh sáng không màu trắng bạn có thể nhân màu ánh sáng nữa
 <br>màuTanXa = màuTanXạ * màuÁnhSáng</br>
 
 Để tránh bóng tối qúa đèn, tôi cộng một chút màu của vật thể như đây:
-<br>màuTanXa = màuTánXạ + 0,05 * màuVậtThể</br>
+<br><code>màuTanXa = màuTánXạ + 0,05 * màuVậtThể</code></br>
 
 Cộng thêm màu vật thể sẽ làm đồ vật sáng hơn một chút nhưng tôi thấy cái đó không tạo vấn đề gì.
 
@@ -65,14 +65,16 @@ Khúc xạ hơi khó hơn phản xạ. Nhờ cộng thức khúc xạ cho tính 
 Trước đơn vị hóa hướng ánh sáng a. Tính thành phần tiếp tuyến với mặt:
 <br>**a** - (**a** • **n**) **n**</br>
 Đồ dài của nó = sin θ1. Vì sau? Bởi đồ dài |**a**| = 1 (trước đã yêu cầu đơn vị hóa **a**), tích vô hướng (**a** • **n**) = cos _θ_<sub>1</sub>. chúng tôi có thể tính đồ dài cạnh cuối. Nhớ
-(sin _θ_<sub>1</sub>)<sup>2</sup> + (cos _θ_<sub>1</sub>)<sup>2</sup> = 1
+<br>(sin _θ_<sub>1</sub>)<sup>2</sup> + (cos _θ_<sub>1</sub>)<sup>2</sup> = 1</br>
 hay
-√[1 - (cos _θ_<sub>1</sub>)<sup>2</sup>] = sin _θ_<sub>1</sub>
+<br>√[1 - (cos _θ_<sub>1</sub>)<sup>2</sup>] = sin _θ_<sub>1</sub></br>
 
 Tôi đã vẽ hình tam giác dưới cho xem. Chỉ cần áp dụng cộng thức khúc xạ và tính đồ dài của thành phần songๆ mặt của vectơ khúc xạ k:
 <br>sin _θ_<sub>2</sub> = sin _θ_<sub>1</sub> * _c_<sub>1</sub>/_c_<sub>2</sub></br>
-Vì |**a** - (**a** • **n**)**n**| = sin _θ_<sub>1</sub>, chỉ cần phóng to thành phần songๆ mặt vectơ ánh sáng như này:
-[**a** - (**a** • **n**) **n**] * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>
+Vì
+<br>|**a** - (**a** • **n**)**n**| = sin _θ_<sub>1</sub></br>
+chỉ cần phóng to thành phần songๆ mặt vectơ ánh sáng như này:
+<br>[**a** - (**a** • **n**) **n**] * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup></br>
 
 Khúc tiếp là tính thành phần vuông góc mặt hay nghịch hướng với pháp tuyến mặt -n. Đây không khó đâu vì chúng tôi biết độ dài thành phần songๆ mặt và đồ dài |k| = 1, cho nên đồ dài cho thành phần vuộng góc mặt là:
 <br>√[1 - (sin _θ_<sub>2</sub>)^2] = √[1 - (sin _θ_<sub>1</sub> * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>]</br>
@@ -102,6 +104,6 @@ Tại sao có dấu âm? Vì hướng tia nguồn ngược hướng với tia ph
 <br>_c_ = 0 nếu ≤ 0</br>
 <br>_n_ - số lũy thừa hay mũ</br>
 và chọn giá trị 'hợp ý' cho n. Tôi thường xài _n_ = 250. Giá trị cành cao sẽ làm cao quanh nhỏ hơn. Sau biết _c_ rồi, nhân với màu ánh sáng cho tính màu cao quang:
-màuCaoQuang = c*màuÁnhsáng
+<code>màuCaoQuang = c * màuÁnhsáng</code>
 
 Bạn củng có thể làm n là hàm số của tỉ số phản xạ mặt của vật thể nữa. Tỉ số phản xạ gần 1,0 n được giá trị lớn và gần 0,0 được giạ trị nhỏ và giảm độ sáng của cao quang. Hiệu ứng này là 'xảo thuật' hơn vật lý!
