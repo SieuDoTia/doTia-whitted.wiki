@@ -64,7 +64,7 @@ Khúc xạ hơi khó hơn phản xạ. Nhờ cộng thức khúc xạ cho tính 
 
 Trước đơn vị hóa hướng ánh sáng **a**. Tính thành phần tiếp tuyến với mặt:
 <br>**a** - (**a** • **n**) **n**</br>
-Đồ dài của nó = sin θ1. Vì sau? Bởi đồ dài |**a**| = 1 (trước đã yêu cầu đơn vị hóa **a**), tích vô hướng
+Đồ dài của nó = sin _θ_<sub>1</sub>. Vì sau? Bởi đồ dài |**a**| = 1 (trước đã yêu cầu đơn vị hóa **a**), tích vô hướng
 (**a** • **n**) = cos _θ_<sub>1</sub>. chúng tôi có thể tính đồ dài cạnh cuối. Nhớ
 <br>(sin _θ_<sub>1</sub>)<sup>2</sup> + (cos _θ_<sub>1</sub>)<sup>2</sup> = 1</br>
 hay
@@ -86,8 +86,8 @@ Cho thành phần vuông mặt:
 Kết qủa cuối cho vectơ khúc xạ **k**:
 <br>[**a** - (**a** • **n**) **n**] * _c_<sub>1</sub>/_c_<sub>2</sub> - **n** √[1 - ({**a** - (**a** • **n**) **n**} * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>]</br>
 
-Cẩn Thận: Nếu chiết suất _c_<sub>1</sub> > _c_<sub>2</sub>, đồ dài thành phần vuông mặt k có thể là số ảo vì:
-<br>[1 - ({a - ̣(a • n) n} * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>] < 0</br>
+Cẩn Thận: Nếu chiết suất _c_<sub>1</sub> > _c_<sub>2</sub>, đồ dài thành phần vuông mặt **k** có thể là số ảo vì:
+<br>[1 - ({**a** - (**a** • **n**) **n**} * _c_<sub>1</sub>/_c_<sub>2</sub>)<sup>2</sup>] < 0</br>
 Nếu _c_<sub>2</sub> < _c_<sub>1</sub> nên tính gía trị này trước và nếu < 0 tia ánh sáng sẽ không khúc xạ mà sẽ phản xạ, nên dùng cộng thức phản xạ thay thể!
 
 ### Cao Điểm
